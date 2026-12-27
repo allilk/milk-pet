@@ -7,32 +7,39 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// Auth models follow better-auth's schema. The @map names keep them compatible
+// with documents created by the previous Auth.js setup.
 model Account {
-  id                String  @id @default(auto()) @map("_id") @db.ObjectId
-  userId            String  @map("user_id") @db.ObjectId
-  type              String
-  provider          String
-  providerAccountId String  @map("provider_account_id")
-  refresh_token     String? @db.String
-  access_token      String? @db.String
-  expires_in        Int?
-  token_type        String?
-  scope             String?
-  id_token          String? @db.String
-  session_state     String?
+  id                    String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId                String    @map("user_id") @db.ObjectId
+  providerId            String    @map("provider")
+  accountId             String    @map("provider_account_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime? @map("created_at")
+  updatedAt             DateTime? @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([provider, providerAccountId])
+  @@unique([providerId, accountId])
   @@map("accounts")
 }
 
 model Session {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
-  sessionToken String   @unique @map("session_token")
-  userId       String   @map("user_id") @db.ObjectId
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  token     String    @unique @map("session_token")
+  userId    String    @map("user_id") @db.ObjectId
+  expiresAt DateTime  @map("expires")
+  ipAddress String?   @map("ip_address")
+  userAgent String?   @map("user_agent")
+  createdAt DateTime? @map("created_at")
+  updatedAt DateTime? @map("updated_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("sessions")
 }
@@ -41,8 +48,11 @@ model User {
   id            String       @id @default(auto()) @map("_id") @db.ObjectId
   name          String?
   email         String       @unique
-  emailVerified DateTime?    @map("email_verified")
+  // Auth.js stored a date in "email_verified", so this boolean has its own field.
+  emailVerified Boolean      @default(false) @map("is_email_verified")
   image         String?
+  createdAt     DateTime?    @map("created_at")
+  updatedAt     DateTime?    @map("updated_at")
   accounts      Account[]
   sessions      Session[]
   likes         Like[]
@@ -51,14 +61,16 @@ model User {
   @@map("users")
 }
 
-model VerificationToken {
-  id         String   @id @default(cuid()) @map("_id")
+model Verification {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
   identifier String
-  token      String   @unique
-  expires    DateTime
+  value      String
+  expiresAt  DateTime  @map("expires_at")
+  createdAt  DateTime? @map("created_at")
+  updatedAt  DateTime? @map("updated_at")
 
-  @@unique([identifier, token])
-  @@map("verificationtokens")
+  @@index([identifier])
+  @@map("verifications")
 }
 
 model ModChip {

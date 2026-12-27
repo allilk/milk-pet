@@ -193,7 +193,7 @@ small>span {
   font-size: 3rem;
 }
 
-.svelteui-Modal-modal {
+.ui-modal-panel {
   background: var(--ModalBackground) !important;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -214,7 +214,7 @@ small>span {
   right: 0.75rem;
 }
 
-.svelteui-Modal-modal::before {
+.ui-modal-panel::before {
   content: "\00a0";
   width: 106%;
   height: 30px;
@@ -235,7 +235,7 @@ small>span {
   filter: blur(6px);
 }
 
-.svelteui-Modal-modal::after {
+.ui-modal-panel::after {
   content: "\00a0";
   width: 105%;
   height: 20px;
@@ -257,7 +257,7 @@ small>span {
   filter: blur(6px);
 }
 
-.svelteui-Modal-inner>div {
+.ui-modal-inner>div {
   box-shadow: inset 0 0 16px rgba(255, 255, 255, 1);
 }
 
@@ -273,7 +273,7 @@ small>span {
   }
 }
 
-.svelteui-Modal-inner {
+.ui-modal-inner {
   animation: blur 0.25s ease-in;
   animation-fill-mode: forwards;
 }
@@ -533,7 +533,7 @@ small>span {
   cursor: pointer;
 }
 
-.svelteui-Modal-header {
+.ui-modal-header {
   position: absolute;
   top: -0.9rem;
   z-index: 10;
@@ -541,7 +541,7 @@ small>span {
   transform: translate(-50%, -50%);
 }
 
-.svelteui-Modal-title {
+.ui-modal-title {
   font-family: "Orbitron" !important;
   font-size: 0.9rem !important;
   color: white !important;
@@ -570,8 +570,8 @@ small>span {
   letter-spacing: 1px;
 }
 
-.custom-paragraph .svelteui-InputWrapper-label,
-.custom-input .svelteui-InputWrapper-label {
+.custom-paragraph .ui-input-label,
+.custom-input .ui-input-label {
   font-size: 0.85rem !important;
 }
 
@@ -756,7 +756,7 @@ small>span {
     font-size: 7px;
   }
 
-  .svelteui-Modal-modal {
+  .ui-modal-panel {
     width: 620px !important;
   }
 
@@ -942,7 +942,7 @@ small>span {
   bottom: initial;
 }
 
-.svelteui-InputWrapper-label {
+.ui-input-label {
   color: white !important;
 }
 
